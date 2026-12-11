@@ -1,0 +1,88 @@
+name: VAABOON ChatDev Phase 00
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vaaboon-chatdev-phase-00
+  cancel-in-progress: false
+jobs:
+  initialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      BASE_URL: https://api.openai.com/v1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the master directive and model access
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          text = Path('README.md').read_text(encoding='utf-8')
+          expected = [f'{n:02d}' for n in range(1, 38)]
+          if re.findall(r'^## (\d{2}) —', text, re.M) != expected or not text.rstrip().endswith('END OF MASTER DIRECTIVE.'):
+              raise SystemExit('The complete 37-chapter directive is required.')
+          print('Verified all 37 chapters and the final activation directive.')
+          PY
+          if [ -z "$API_KEY" ]; then
+            echo '::error::Configure the OPENAI_API_KEY repository secret to run ChatDev.'
+            exit 1
+          fi
+      - name: Install the official ChatDev runtime
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/OpenBMB/ChatDev.git "$RUNNER_TEMP/chatdev"
+          git -C "$RUNNER_TEMP/chatdev" rev-parse HEAD
+          python3 -m pip install uv
+          cd "$RUNNER_TEMP/chatdev"
+          uv sync --locked --python 3.12
+      - name: Run the Phase 00 bootstrap
+        shell: bash
+        run: |
+          export TASK_PROMPT="$(cat README.md)"
+          cd "$RUNNER_TEMP/chatdev"
+          cat > vaaboon-phase-00.yaml <<'YAML'
+          version: 0.4.0
+          graph:
+            id: vaaboon_phase_00
+            description: VAABOON organization design and Phase 01 preparation
+            start: [Generaldirektion]
+            end: [Qualitaetssicherung]
+            nodes:
+              - id: Generaldirektion
+                type: agent
+                config:
+                  provider: openai
+                  name: gpt-4.1-mini
+                  base_url: ${BASE_URL}
+                  api_key: ${API_KEY}
+                  role: >-
+                    Du koordinierst Phase 00. Nutze den vollständigen Masterauftrag.
+                    Leite daraus alle Fachagenten mit Aufträgen, Abhängigkeiten,
+                    Werkzeugbedarf, Kostenlimits und Freigabegrenzen ab. Entwirf
+                    den Folgeworkflow und bereite Phase 01 vor. Gib nur Entwürfe
+                    aus und melde technische Voraussetzungen. Keine Außenaktionen.
+                  params:
+                    max_tokens: 7500
+              - id: Qualitaetssicherung
+                type: agent
+                config:
+                  provider: openai
+                  name: gpt-4.1-mini
+                  base_url: ${BASE_URL}
+                  api_key: ${API_KEY}
+                  role: >-
+                    Prüfe die Ergebnisse auf Vollständigkeit, Quellenbedarf,
+                    Widersprüche, Freigabegrenzen und offene Entscheidungen.
+                    Unterscheide Entwurf und nachgewiesene Implementierung.
+                    Berichte auf Deutsch an Lars Maue. Keine Außenaktionen.
+                  params:
+                    max_tokens: 4000
+            edges:
+              - from: Generaldirektion
+                to: Qualitaetssicherung
+          YAML
+          uv run python run.py --path vaaboon-phase-00.yaml --name vaaboon-phase-00
