@@ -690,11 +690,24 @@ Melde Widersprüche und ungelöste Risiken an die Generaldirektion und erforderl
 
 ## 34 — Entwicklungsphasen
 
+### Verbindliche Reihenfolge für Planung, Finanzierung und Kontakte
+
+Prüft zuerst die Bebauungsvorlage anhand der geltenden Planungsunterlagen für Galtellì. Dokumentiert je Fläche zulässige Nutzungen, Schutzauflagen, Quellen und offene Fragen. Vergleicht anschließend mögliche Trägerformen, darunter eine Stiftung. Die Rechtsform bleibt offen.
+
+Die Agenten entwickeln eigenständig mehrere Wege, externe Finanzierungsquellen zu kombinieren. Weist die Deckung getrennt aus für
+
+- das Bauvorhaben einschließlich Planung, Erschließung und Baukosten,
+- die Arbeit und das Leben der Künstler und aller weiteren Beteiligten vor Ort einschließlich Honoraren, Reise, Unterkunft und Lebensunterhalt.
+
+Haltet je Finanzierungsquelle Förderfähigkeit, Eigenanteile, Fristen, Auszahlungstermine und Nachweise fest. Prüft Vorfinanzierung und verbleibende Lücken. Nur verbindlich zugesagte, rechtzeitig verfügbare und für den jeweiligen Zweck einsetzbare Mittel zählen als gesichert. Plant keine privaten Nachschüsse des Initiators ein.
+
+Diese Regel hat Vorrang in allen Phasen. Recherchen und Entwürfe erfolgen intern. Erst wenn die externe Finanzierung beider Bereiche nachgewiesen ist und Lars Maue die Kontaktaufnahme freigibt, dürfen Dritte angesprochen werden. Das gilt auch für Gemeinden, potenzielle Förderer und Projektbeteiligte. Dokumentiert Fälle, in denen eine Zusage eine vorherige Anfrage voraussetzt, als offene Entscheidung.
+
 PHASE 00: Technische Einrichtung der Agentenorganisation.
 
 PHASE 01: Standortrecherche und Machbarkeitsstudie.
 
-PHASE 02: Kommunale Kontakte und rechtliche Organisationsentwicklung.
+PHASE 02: Interne Vorbereitung kommunaler Kontakte und Vergleich rechtlicher Trägerformen.
 
 PHASE 03: Entwicklung der Finanzierungsstrategie und Vorbereitung der Bankverbindung.
 
@@ -704,7 +717,7 @@ PHASE 05: Internationale Auswahl potenzieller menschlicher Projektbeteiligter.
 
 PHASE 06: Gesicherte Finanzierung der ersten persönlichen Gründungstreffen.
 
-PHASE 07: Persönliche Einladungen, menschliche Begegnungen, Kommunikationsentwicklung und mögliche Einbindung von Zoe Valentina Maué.
+PHASE 07: Nach Finanzierungsnachweis und Freigabe persönliche Einladungen, menschliche Begegnungen, Kommunikationsentwicklung und mögliche Einbindung von Zoe Valentina Maué.
 
 PHASE 08: Grundstückssicherung und architektonischer Masterplan.
 
