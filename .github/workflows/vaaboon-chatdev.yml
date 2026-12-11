@@ -90,4 +90,14 @@ jobs:
               - from: Generaldirektion
                 to: Qualitaetssicherung
           YAML
-          uv run python run.py --path vaaboon-phase-00.yaml --name vaaboon-phase-00
+          uv run python - <<'PY'
+          import os
+          import sys
+          from unittest.mock import patch
+          import run
+
+          master_directive = os.environ.pop('TASK_PROMPT')
+          sys.argv = ['run.py', '--path', 'vaaboon-phase-00.yaml', '--name', 'vaaboon-phase-00']
+          with patch('builtins.input', return_value=master_directive):
+              run.main()
+          PY
